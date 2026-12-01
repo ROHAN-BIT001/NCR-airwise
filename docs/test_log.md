@@ -1,11 +1,11 @@
 # Test log (Rohan)
 
-All results below were observed on 22 November 2026, on the final `main` branch, with the real data (`daily_features.csv` built from the Kaggle CPCB data 2015 to mid-2020 and Open-Meteo weather).
+All results below were observed on 30 November 2026 (Milestone 3 update; initial Milestone 2 run was 22 November 2026), on the `main` branch, with the real data (`daily_features.csv` built from the Kaggle CPCB data 2015 to mid-2020 and Open-Meteo weather).
 
 ## Automated tests
 
 Command: `python -m pytest -v` (output saved in `docs/evidence/pytest_output.txt`).
-Result: **19 passed**, 0 failed. Three warnings come from a pandas deprecation notice about `dayofweek` in `src/features.py`; they do not affect results.
+Result: **22 passed**, 0 failed.
 
 | Test | Check | Run date | Result | Evidence |
 | --- | --- | --- | --- | --- |
@@ -13,9 +13,9 @@ Result: **19 passed**, 0 failed. Three warnings come from a pandas deprecation n
 | T2 AQI function | `tests/test_aqi.py` (5 tests: PM2.5 and PM10 band edges, category boundaries, missing and negative inputs, AQI is the larger sub-index) | 22 Nov 2026 | Passed (5 of 5) | `docs/evidence/pytest_output.txt` |
 | T3 Missing data | `tests/test_cleaning.py::test_missing_share_reported_per_station` | 22 Nov 2026 | Passed. The real report is `data/processed/missing_report.csv`: PM2.5 missing is 21.1% (Anand Vihar), 1.3% (Dwarka Sector 8), 55.3% (ITO), 25.4% (Punjabi Bagh), 20.1% (RK Puram) | `docs/evidence/pytest_output.txt`, `docs/data_sources.md` |
 | T4 No leakage | `tests/test_evaluation.py::test_test_period_is_strictly_after_training` | 22 Nov 2026 | Passed. The real split starts validation on 2018-11-07 and the test block on 2019-07-23, after all training dates | `docs/evidence/pytest_output.txt` |
-| T5 Baseline comparison | `data/processed/metrics.csv` | 22 Nov 2026 | Done. Averaged over the five stations, ridge has the lowest RMSE at 1 day (48.4 against 50.7 for persistence) and at 2 days (60.8 against 67.8). Climatology is worst (about 85). MAE is about equal at 1 day. Persistence is slightly better at Dwarka Sector 8 for 1 day. Details in `docs/data_sources.md` | `data/processed/metrics.csv` |
+| T5 Baseline comparison | `data/processed/metrics.csv` | 30 Nov 2026 | Done. Averaged over the five stations, ridge has the lowest RMSE at 1 day (48.4 vs 50.7 persistence, 53.1 random forest, 54.5 bias-corrected ridge, 84.7 climatology) and at 2 days (60.8 vs 65.5 bias-corrected ridge, 65.8 random forest, 67.8 persistence, 85.0 climatology). Details in `docs/data_sources.md` | `data/processed/metrics.csv` |
 
-Other tests in the suite that also passed: UTC to IST conversion, removal of negative and huge values, only short gaps filled, daily mean needs enough hours, lag and target use calendar days, a missing day is not skipped, rolling mean uses only past data, split blocks do not overlap, regression metrics, POD and FAR, and the forecast range is never below zero.
+Other tests in the suite that also passed: UTC to IST conversion, removal of negative and huge values, only short gaps filled, daily mean needs enough hours, lag and target use calendar days, a missing day is not skipped, rolling mean uses only past data, split blocks do not overlap, regression metrics, POD and FAR, the forecast range is never below zero, and Milestone 3 model checks (`tests/test_models.py`: default model list, Random Forest non-negative predictions, and Bias-Corrected Ridge on full and short histories).
 
 ## Manual tests (dashboard)
 

@@ -32,12 +32,10 @@ pip install -r requirements.txt
 
 ## Data
 
-Raw and processed data files are not stored in Git. The shared Drive folder holds them:
-https://drive.google.com/drive/folders/1oCO2fEoyGxr4SgOur7SwkDjJ-pKXcrQ1?usp=sharing
-
-To skip the download and processing steps, copy `daily_features.csv`, `missing_report.csv`,
-`metrics.csv`, `latest_forecast.csv` and `test_predictions.csv` from that folder into
-`data/processed/` and go straight to step 5 below.
+Raw data files (`data/raw/`) are not stored in Git (they can be regenerated with steps 1–2 below).
+All processed files (`daily_features.csv`, `missing_report.csv`, `metrics.csv`, `latest_forecast.csv`,
+and `test_predictions.csv`) are included in `data/processed/`, so you can go straight to step 5
+to run the dashboard.
 
 ## How to run (always from the project root)
 
@@ -58,14 +56,17 @@ python -m pytest
 ```
 
 The default split puts the test block from 2019-07-23 to 2020-07-01, so it includes winter
-2019-20. The random forest is planned for Milestone 3 and is not run by default.
+2019-20. All five models (persistence, climatology, ridge, bias-corrected ridge, and random forest)
+are trained by default (`--no-forest` skips the random forest).
 
 ## Results and tests
 
-- Baseline results (persistence, climatology, ridge regression) and how to read them:
-  `docs/data_sources.md` and `data/processed/metrics.csv`.
+- Model comparison results (persistence, climatology, ridge, bias-corrected ridge, random forest)
+  and how to read them: `docs/data_sources.md` and `data/processed/metrics.csv`.
 - Test results T1 to T7 with the run date and screenshots: `docs/test_log.md` and `docs/evidence/`.
 - Technical synopsis (Milestone 2 document): `docs/synopsis.md`.
+- Milestone 3 deliverables: `docs/final_report.md`, `docs/presentation_slides.md`,
+  `docs/linkedin_post.md`, and `docs/video_script.md`.
 
 ## Project layout
 

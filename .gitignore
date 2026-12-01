@@ -5,9 +5,9 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 
-# Raw and processed data stay out of Git (share via Drive); small result files are kept.
+# Raw data stays out of Git; processed CSVs (~3.2 MB total) are kept so the dashboard runs directly.
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-!data/processed/metrics.csv
+!data/processed/*.csv

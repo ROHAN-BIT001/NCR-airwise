@@ -66,7 +66,10 @@ def summarise(predictions):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--with-forest", action="store_true", help="also train the random forest")
+    parser.add_argument("--with-forest", action="store_true", default=True,
+                        help="include random forest (enabled by default in Milestone 3)")
+    parser.add_argument("--no-forest", action="store_false", dest="with_forest",
+                        help="skip random forest training")
     parser.add_argument("--val-start", help="YYYY-MM-DD, first day of the validation block")
     parser.add_argument("--test-start", help="YYYY-MM-DD, first day of the test block (pick one that includes a winter)")
     args = parser.parse_args()

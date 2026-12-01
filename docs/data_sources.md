@@ -64,33 +64,37 @@ Licence wording below was last verified against the linked pages on 22 November 
 - Weather is modelled data, not station measurements.
 - This is a student prototype. It is not an official forecast and gives no health advice.
 
-## Results of the baseline run
-- Run date: 22 November 2026, with `python -m src.train_baselines` on the real `daily_features.csv`.
+## Results of the Milestone 3 model comparison run
+- Run date: 30 November 2026, with `python -m src.train_baselines` on the real `daily_features.csv`.
 - Chronological split: the oldest dates are used for training, then 15% of dates for validation (used for the forecast ranges), then the newest 20% for testing. Validation starts 2018-11-07 and the test block starts 2019-07-23, so the test period includes winter 2019-20 and runs to 2020-07-01.
 - Forecast range: the 5th to 95th percentile of validation errors, so a 90% range.
-- Models compared: persistence (tomorrow equals today), climatology (month average) and ridge regression. The random forest is planned for Milestone 3 and was not run.
+- Models compared: persistence (tomorrow equals today), climatology (month average), ridge regression, bias-corrected ridge regression (out-of-fold seasonal residual correction), and random forest (200 trees, `min_samples_leaf=3`).
 - Averages over the five stations (RMSE and MAE in µg/m³; POD and FAR for Very Poor and worse days):
 
-| Horizon | Model | RMSE | MAE | POD | FAR |
-| --- | --- | --- | --- | --- | --- |
-| 1 day | persistence | 50.7 | 30.0 | 0.83 | 0.17 |
-| 1 day | ridge | 48.4 | 30.3 | 0.95 | 0.24 |
-| 1 day | climatology | 84.7 | 62.0 | 0.85 | 0.43 |
-| 2 days | persistence | 67.8 | 42.0 | 0.76 | 0.24 |
-| 2 days | ridge | 60.8 | 41.0 | 0.95 | 0.30 |
-| 2 days | climatology | 85.0 | 62.3 | 0.85 | 0.42 |
+| Horizon | Model | RMSE | MAE | Cat. Accuracy | POD | FAR | Range Coverage |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 day | ridge | 48.4 | 30.3 | 0.552 | 0.951 | 0.235 | 0.902 |
+| 1 day | persistence | 50.7 | 30.0 | 0.559 | 0.834 | 0.173 | 0.921 |
+| 1 day | random_forest | 53.1 | 33.0 | 0.516 | 0.912 | 0.223 | 0.904 |
+| 1 day | ridge_bias_corrected | 54.5 | 36.5 | 0.471 | 0.873 | 0.276 | 0.909 |
+| 1 day | climatology | 84.7 | 62.0 | 0.305 | 0.848 | 0.434 | 0.852 |
+| 2 days | ridge | 60.8 | 41.0 | 0.459 | 0.949 | 0.299 | 0.876 |
+| 2 days | ridge_bias_corrected | 65.5 | 46.5 | 0.419 | 0.960 | 0.347 | 0.882 |
+| 2 days | random_forest | 65.8 | 44.6 | 0.425 | 0.920 | 0.314 | 0.877 |
+| 2 days | persistence | 67.8 | 42.0 | 0.443 | 0.757 | 0.243 | 0.907 |
+| 2 days | climatology | 85.0 | 62.3 | 0.311 | 0.851 | 0.424 | 0.868 |
 
-- RMSE by station (persistence vs ridge, 1 and 2 days ahead, µg/m³):
+- RMSE by station (persistence vs ridge vs random forest vs bias-corrected ridge, 1 and 2 days ahead, µg/m³):
 
-| Station | 1 day persistence | 1 day ridge | 2 days persistence | 2 days ridge | Test days (1 day) |
-| --- | --- | --- | --- | --- | --- |
-| Anand Vihar | 58.5 | 55.8 | 77.1 | 68.8 | 200 |
-| Dwarka Sector 8 | 50.3 | 50.9 | 67.8 | 62.6 | 333 |
-| ITO | 49.1 | 46.0 | 66.4 | 57.8 | 265 |
-| Punjabi Bagh | 53.4 | 49.7 | 72.4 | 64.6 | 289 |
-| RK Puram | 42.0 | 39.5 | 55.1 | 50.2 | 294 |
+| Station | 1d pers. | 1d ridge | 1d RF | 1d bias-corr. | 2d pers. | 2d ridge | 2d RF | 2d bias-corr. | Test days (1d) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Anand Vihar | 58.5 | 55.8 | 57.8 | 56.0 | 77.1 | 68.8 | 69.9 | 68.0 | 200 |
+| Dwarka Sector 8 | 50.3 | 50.9 | 59.2 | 56.1 | 67.8 | 62.6 | 71.8 | 66.8 | 333 |
+| ITO | 49.1 | 46.0 | 52.2 | 67.9 | 66.4 | 57.8 | 62.4 | 63.3 | 265 |
+| Punjabi Bagh | 53.4 | 49.7 | 53.7 | 53.5 | 72.4 | 64.6 | 69.2 | 71.1 | 289 |
+| RK Puram | 42.0 | 39.5 | 42.8 | 43.9 | 55.1 | 50.2 | 55.6 | 58.3 | 294 |
 
-- What the results show: ridge has the lowest average RMSE at both horizons. At 1 day the improvement over persistence is small (48.4 against 50.7) and the MAE is about equal. At 2 days the improvement is clearer (60.8 against 67.8). Persistence is slightly better at Dwarka Sector 8 for 1 day. Ridge catches more Very Poor and worse days (POD about 0.95 against 0.83 at 1 day) but gives more false alarms (FAR 0.24 against 0.17). Climatology is clearly the worst because it uses only the month. These models are simple baselines and are not expected to beat official forecasting systems.
+- What the results show: ridge has the lowest average RMSE at both horizons (48.4 at 1 day, 60.8 at 2 days). Random forest beats persistence at 2 days (65.8 vs 67.8) and catches more Very Poor+ days (POD 0.91–0.92 vs 0.76–0.83), but underperforms ridge at every station because tree ensembles cannot extrapolate beyond training peaks—especially at Dwarka Sector 8, which lacks a full winter in training. Seasonal out-of-fold bias correction slightly improves Anand Vihar at 2 days (68.0 vs 68.8) but degrades stations with sparse or shifting historical regimes (such as ITO), showing that a simple additive shift does not generalize across non-stationary urban records. Climatology is clearly the worst because it uses only the month. These models are simple baselines and are not expected to beat official forecasting systems.
 - Output files: `data/processed/metrics.csv` (committed), `latest_forecast.csv` and `test_predictions.csv` (shared on Drive, not committed).
 
 ## Credits
