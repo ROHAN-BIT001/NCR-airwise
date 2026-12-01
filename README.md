@@ -65,8 +65,8 @@ are trained by default (`--no-forest` skips the random forest).
   and how to read them: `docs/data_sources.md` and `data/processed/metrics.csv`.
 - Test results T1 to T7 with the run date and screenshots: `docs/test_log.md` and `docs/evidence/`.
 - Technical synopsis (Milestone 2 document): `docs/synopsis.md`.
-- Milestone 3 deliverables: `docs/final_report.md`, `docs/presentation_slides.md`,
-  `docs/linkedin_post.md`, and `docs/video_script.md`.
+- Milestone 3 deliverables: `docs/NCR_AIRWISE_Milestone_3_Report.docx`,
+  `docs/NCR_AIRWISE_Milestone_3_Presentation.pptx`, and `docs/presentation_slides.md`.
 
 ## Project layout
 

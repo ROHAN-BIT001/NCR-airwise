@@ -7,7 +7,5 @@ venv/
 
 # Raw data stays out of Git; processed CSVs (~3.2 MB total) are kept so the dashboard runs directly.
 data/raw/*
-!data/raw/.gitkeep
 data/processed/*
-!data/processed/.gitkeep
 !data/processed/*.csv

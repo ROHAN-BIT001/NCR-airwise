@@ -19,7 +19,7 @@ Only what actually happened, with the real date. Commit hashes and pull request 
 | 2026-11-22 | Test log with real results (19 tests passed) and dashboard screenshots | Rohan Jha | `cca645d`; PR #7 (`e2025b4`) |
 | 2026-11-23 | README with setup, run steps and data sources | Rohan Jha | `8d3c85c`, `1bca5ab`; PR #8 (`3e01b4b`) |
 | 2026-11-23 | Technical synopsis | Rohan Jha | `1dfc47f`; PR #9 (`13eb078`) |
-| 2026-11-30 | Milestone 3 completion: enabled Random Forest by default, added seasonal out-of-fold bias-corrected Ridge experiment (`src/models.py`), added `tests/test_models.py` (22 tests passing), re-ran `src.train_baselines`, updated docs, and prepared final report, slides, LinkedIn post, and video script | Rohan Jha, Udbhav Saxena, Manan Jain | `docs/final_report.md`, `docs/presentation_slides.md`, `docs/linkedin_post.md`, `docs/video_script.md`, `data/processed/metrics.csv` |
+| 2026-11-30 | Milestone 3 completion: enabled Random Forest by default, added seasonal out-of-fold bias-corrected Ridge experiment (`src/models.py`), added `tests/test_models.py` (22 tests passing), re-ran `src.train_baselines`, updated docs, and prepared final report and presentation | Rohan Jha, Udbhav Saxena, Manan Jain | `docs/NCR_AIRWISE_Milestone_3_Report.docx`, `docs/NCR_AIRWISE_Milestone_3_Presentation.pptx`, `docs/presentation_slides.md`, `data/processed/metrics.csv` |
 
 ## Tools used
 
